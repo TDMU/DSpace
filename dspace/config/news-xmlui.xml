@@ -2,22 +2,17 @@
 <document xmlns="http://di.tamu.edu/DRI/1.0/" xmlns:i18n="http://apache.org/cocoon/i18n/2.1" version="1.1">
 <body>
 <div id="file.news.div.news" n="news" rend="primary">
-<p>Науковий репозитарій Тернопільського національного медичного
-університету імені І. Я. Горбачевського – це відкритий електронний архів, який
-накопичує, зберігає, розповсюджує та забезпечує довготривалий, постійний та
-надійний доступ через Інтернет до матеріалів наукового, освітнього та
-навчально-методичного призначення, створених працівниками будь-якого
-структурного підрозділу, а також докторантами, аспірантами та студентами
-університету.</p>
-<p>Призначення репозитарію – сприяти розвитку медичної та суміжних наук і
-освіти в Україні та світі шляхом створення, накопичення систематизації,
-зберігання та збереження в електронному вигляді, а також надання через
-мережу Інтернет відкритого доступу до інтелектуальних продукті
-університетської спільноти українському та світовому науково освітньому
-товариству.</p>
+<p>Науковий репозитарій Тернопільського національного медичного університету імені І. Я. Горбачевського – це відкритий електронний архів, який накопичує, зберігає, розповсюджує та забезпечує довготривалий, постійний та надійний доступ через Інтернет до матеріалів наукового, освітнього та навчально-методичного призначення, створених працівниками будь-якого структурного підрозділу, а також докторантами, аспірантами та студентами університету.</p>
+<p>Призначення репозитарію – сприяти розвитку медичної та суміжних наук і освіти в Україні та світі шляхом створення, накопичення систематизації, зберігання та збереження в електронному вигляді, а також надання через мережу Інтернет відкритого доступу до інтелектуальних продукті університетської спільноти українському та світовому науково-освітньому товариству.</p>
 <p>З питань функціонування репозитарію звертатися в бібліотеку ТНМУ (вул. Січових Стрільців, 8),</p>
 <p>тел. +380352-52-61-07, e-mail: lib@tdmu.edu.ua</p>
 <p><xref target="https://docs.google.com/document/d/1mzIB5PRni0rIxx1RHQo1aawzyQi6Z6Z-wKqVWSC__7o/edit#heading=h.63cankwsza28">Інструкція по створенню подання для публікації електронних документів в репозиторії ТНМУ на основі ІС DSpace (необхідна авторизація)</xref></p>
+<p>The Scientific Repository of I. Horbachevsky Ternopil National Medical University is an open electronic archive that collects, stores, disseminates, and ensures long-
+term, continuous, and reliable Internet access to scientific, educational, and instructional materials created by staff from any structural unit, as well as by doctoral students, postgraduate students, and university students.</p>
+<p>The purpose of the Repository is to promote the development of medical and related sciences and education in Ukraine and worldwide by creating, accumulating, systematizing, preserving, and maintaining electronic materials, and by providing open Internet access to the intellectual output of the university community for the Ukrainian and global scientific and educational community.</p>
+<p>For questions regarding the Repository&#39;s operation, please contact the TNMU Library (8 Sichovykh Striltsiv Street),</p>
+<p>Phone: +380352-52-61-07, e-mail: lib@tdmu.edu.ua</p>
+<p><xref target="https://docs.google.com/document/d/1mzIB5PRni0rIxx1RHQo1aawzyQi6Z6Z-wKqVWSC__7o/edit#heading=h.63cankwsza28">Instructions for Creating a Submission for Publishing Electronic Documents in the TNMU Repository Based on the DSpace Information System (authorization required)</xref></p>
 </div>
 </body>
 <options/>
