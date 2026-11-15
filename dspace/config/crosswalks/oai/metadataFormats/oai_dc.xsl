@@ -17,6 +17,16 @@
 	xmlns:doc="http://www.lyncode.com/xoai"
 	version="1.0">
 	<xsl:output omit-xml-declaration="yes" method="xml" indent="yes" />
+
+    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+    <xsl:template name="metadata-language">
+        <xsl:variable name="lang" select="normalize-space(../@name)" />
+        <xsl:if test="$lang != '' and $lang != 'none'">
+            <xsl:attribute name="xml:lang">
+                <xsl:value-of select="$lang" />
+            </xsl:attribute>
+        </xsl:if>
+    </xsl:template>
 	
 	<xsl:template match="/">
 		<oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" 
@@ -25,43 +35,83 @@
 			xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
 			<!-- dc.title -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='title']/doc:element/doc:field[@name='value']">
-				<dc:title><xsl:value-of select="." /></dc:title>
+				<dc:title>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:title>
 			</xsl:for-each>
 			<!-- dc.title.* -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='title']/doc:element/doc:element/doc:field[@name='value']">
-				<dc:title><xsl:value-of select="." /></dc:title>
+				<dc:title>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:title>
 			</xsl:for-each>
 			<!-- dc.creator -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='creator']/doc:element/doc:field[@name='value']">
-				<dc:creator><xsl:value-of select="." /></dc:creator>
+				<dc:creator>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:creator>
 			</xsl:for-each>
 			<!-- dc.contributor.author -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='contributor']/doc:element[@name='author']/doc:element/doc:field[@name='value']">
-				<dc:creator><xsl:value-of select="." /></dc:creator>
+				<dc:creator>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:creator>
 			</xsl:for-each>
 			<!-- dc.contributor.* (!author) -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='contributor']/doc:element[@name!='author']/doc:element/doc:field[@name='value']">
-				<dc:contributor><xsl:value-of select="." /></dc:contributor>
+				<dc:contributor>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:contributor>
 			</xsl:for-each>
 			<!-- dc.contributor -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='contributor']/doc:element/doc:field[@name='value']">
-				<dc:contributor><xsl:value-of select="." /></dc:contributor>
+				<dc:contributor>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:contributor>
 			</xsl:for-each>
 			<!-- dc.subject -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='subject']/doc:element/doc:field[@name='value']">
-				<dc:subject><xsl:value-of select="." /></dc:subject>
+				<dc:subject>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:subject>
 			</xsl:for-each>
 			<!-- dc.subject.* -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='subject']/doc:element/doc:element/doc:field[@name='value']">
-				<dc:subject><xsl:value-of select="." /></dc:subject>
+				<dc:subject>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:subject>
 			</xsl:for-each>
 			<!-- dc.description -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='description']/doc:element/doc:field[@name='value']">
-				<dc:description><xsl:value-of select="." /></dc:description>
+				<dc:description>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:description>
 			</xsl:for-each>
 			<!-- dc.description.* (not provenance)-->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='description']/doc:element[@name!='provenance']/doc:element/doc:field[@name='value']">
-				<dc:description><xsl:value-of select="." /></dc:description>
+				<dc:description>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:description>
 			</xsl:for-each>
 			<!-- dc.date -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='date']/doc:element/doc:field[@name='value']">
@@ -73,19 +123,35 @@
 			</xsl:for-each>
 			<!-- dc.type -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='type']/doc:element/doc:field[@name='value']">
-				<dc:type><xsl:value-of select="." /></dc:type>
+				<dc:type>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:type>
 			</xsl:for-each>
 			<!-- dc.type.* -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='type']/doc:element/doc:element/doc:field[@name='value']">
-				<dc:type><xsl:value-of select="." /></dc:type>
+				<dc:type>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:type>
 			</xsl:for-each>
 			<!-- dc.identifier -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='identifier']/doc:element/doc:field[@name='value']">
-				<dc:identifier><xsl:value-of select="." /></dc:identifier>
+				<dc:identifier>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:identifier>
 			</xsl:for-each>
 			<!-- dc.identifier.* -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='identifier']/doc:element/doc:element/doc:field[@name='value']">
-				<dc:identifier><xsl:value-of select="." /></dc:identifier>
+				<dc:identifier>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:identifier>
 			</xsl:for-each>
 			<!-- dc.language -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='language']/doc:element/doc:field[@name='value']">
@@ -133,11 +199,19 @@
 			</xsl:for-each>
 			<!-- dc.publisher -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='publisher']/doc:element/doc:field[@name='value']">
-				<dc:publisher><xsl:value-of select="." /></dc:publisher>
+				<dc:publisher>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:publisher>
 			</xsl:for-each>
 			<!-- dc.publisher.* -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='publisher']/doc:element/doc:element/doc:field[@name='value']">
-				<dc:publisher><xsl:value-of select="." /></dc:publisher>
+				<dc:publisher>
+                    <!-- 2026 - NRAT+Codex: introducing dc:subject xml:language="uk" attributes -->
+                    <xsl:call-template name="metadata-language" />
+                    <xsl:value-of select="." />
+                </dc:publisher>
 			</xsl:for-each>
 			<!-- dc.source -->
 			<xsl:for-each select="doc:metadata/doc:element[@name='dc']/doc:element[@name='source']/doc:element/doc:field[@name='value']">
