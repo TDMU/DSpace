@@ -12,9 +12,18 @@
 	
 	>  http://www.loc.gov/standards/mets/mets.xsd
 -->
-<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:doc="http://www.lyncode.com/xoai" version="2.0">
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:doc="http://www.lyncode.com/xoai"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:local="urn:tdmu:mets" exclude-result-prefixes="xs local" version="2.0">
     
 	<xsl:output omit-xml-declaration="yes" method="xml" indent="yes" />
+
+    <!-- Bypass the legacy XMLUI redirect, which corrupts percent-encoded filenames. -->
+    <xsl:function name="local:bitstream-url" as="xs:string">
+        <xsl:param name="url" as="xs:string?" />
+        <xsl:sequence select="replace($url,
+            '^(https?://repository\.tdmu\.edu\.ua)/+bitstream/([^/]+)/([^/]+)/([0-9]+)/([^?]+)$',
+            '$1/bitstream/handle/$2/$3/$5?sequence=$4')" />
+    </xsl:function>
 
 	<xsl:template match="/">
 		<mets xmlns="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -137,7 +146,7 @@
 								<premis:object>
 									<premis:objectIdentifier>
 										<premis:objectIdentifierType>URL</premis:objectIdentifierType>
-										<premis:objectIdentifierValue><xsl:value-of select="doc:field[@name='url']/text()" /></premis:objectIdentifierValue>
+									<premis:objectIdentifierValue><xsl:value-of select="local:bitstream-url(doc:field[@name='url']/text())" /></premis:objectIdentifierValue>
 									</premis:objectIdentifier>
 									<premis:objectCategory>File</premis:objectCategory>
 									<premis:objectCharacteristics>
@@ -178,7 +187,7 @@
 								<premis:object>
 									<premis:objectIdentifier>
 										<premis:objectIdentifierType>URL</premis:objectIdentifierType>
-										<premis:objectIdentifierValue><xsl:value-of select="doc:field[@name='url']/text()" /></premis:objectIdentifierValue>
+									<premis:objectIdentifierValue><xsl:value-of select="local:bitstream-url(doc:field[@name='url']/text())" /></premis:objectIdentifierValue>
 									</premis:objectIdentifier>
 									<premis:objectCategory>File</premis:objectCategory>
 									<premis:objectCharacteristics>
@@ -234,7 +243,7 @@
 						</xsl:attribute>
 						<FLocat LOCTYPE="URL" xlink:type="simple">
 							<xsl:attribute name="xlink:href">
-								<xsl:value-of select="doc:field[@name='url']/text()" />
+								<xsl:value-of select="local:bitstream-url(doc:field[@name='url']/text())" />
 							</xsl:attribute>
 						</FLocat>
 					</file>
@@ -271,7 +280,7 @@
 						</xsl:attribute>
 						<FLocat LOCTYPE="URL" xlink:type="simple">
 							<xsl:attribute name="xlink:href">
-								<xsl:value-of select="doc:field[@name='url']/text()" />
+								<xsl:value-of select="local:bitstream-url(doc:field[@name='url']/text())" />
 							</xsl:attribute>
 						</FLocat>
 					</file>
